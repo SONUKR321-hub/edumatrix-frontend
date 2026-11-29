@@ -133,6 +133,14 @@ export default function App() {
     B(true);
     E("");
     try {
+      if (action === "google" && identity) {
+        const { error } = await identity.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.origin },
+        });
+        if (error) throw error;
+        return;
+      }
       const d = data as Record<string, string>;
       if (
         identity &&
@@ -383,6 +391,11 @@ export default function App() {
                   {busy ? "Opening…" : "Open fictional demo"}{" "}
                   <ArrowUpRight size={16} />
                 </button>
+                {identity && (
+                  <button disabled={busy} onClick={() => commit("google")}>
+                    Continue with Google
+                  </button>
+                )}
                 <button onClick={() => open("signup")}>
                   Create an institute
                 </button>
