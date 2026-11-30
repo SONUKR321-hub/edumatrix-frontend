@@ -1,3 +1,4 @@
+import Homepage from "./components/views/Homepage";
 import "@fontsource/source-sans-3/latin-400.css";
 import "@fontsource/source-sans-3/latin-600.css";
 import { identity } from "./identity";
@@ -365,58 +366,15 @@ export default function App() {
   return (
     <>
       {auth ? (
-        <div className="welcome">
-          <header>
-            <Brand />
-            <button onClick={() => open("login")}>Staff sign-in ↗</button>
-          </header>
-          <main>
-            <section>
-              <span className="kicker">Coaching institute management</span>
-              <h1>
-                The institute
-                <br />
-                <i>register.</i>
-              </h1>
-              <p>
-                Classes, attendance and fee records in one place for your
-                coaching centre.
-              </p>
-              <div className="actions">
-                <button
-                  className="primary"
-                  disabled={busy}
-                  onClick={() => commit("demo", {}, "")}
-                >
-                  {busy ? "Opening…" : "Open fictional demo"}{" "}
-                  <ArrowUpRight size={16} />
-                </button>
-                {identity && (
-                  <button disabled={busy} onClick={() => commit("google")}>
-                    Continue with Google
-                  </button>
-                )}
-                <button onClick={() => open("signup")}>
-                  Create an institute
-                </button>
-              </div>
-            </section>
-            <aside className="specimen">
-              <BookOpen size={40} />
-              <h2>Class register</h2>
-              <p>Gulmohar Academy · Fictional sample</p>
-              {[
-                "09:00  /  NEET Biology",
-                "15:00  /  Mathematics",
-                "17:30  /  JEE Foundation",
-              ].map((x) => (
-                <div key={x}>{x}</div>
-              ))}
-            </aside>
-          </main>
+        <>
+          <Homepage
+            onLogin={() => open("login")}
+            onSignup={() => open("signup")}
+            onEnterDashboard={() => commit("demo", {}, "")}
+          />
           {!modal && error}
           {notice && <p role="status">{notice}</p>}
-        </div>
+        </>
       ) : (
         <div className="shell">
           <aside className="sidebar">
@@ -1283,6 +1241,18 @@ export default function App() {
                       correct: "Reverse payment",
                     }[modal] || "Save"}
               </button>
+              {(modal === "login" || modal === "signup") && (
+                <>
+                  {identity && (
+                    <button type="button" disabled={busy} onClick={() => commit("google")}>
+                      Continue with Google
+                    </button>
+                  )}
+                  <button type="button" disabled={busy} onClick={() => open(modal === "login" ? "signup" : "login")}>
+                    {modal === "login" ? "Create an account" : "Already have an account? Sign in"}
+                  </button>
+                </>
+              )}
               {modal === "login" && (
                 <button type="button" onClick={() => open("reset")}>
                   Forgot password?
