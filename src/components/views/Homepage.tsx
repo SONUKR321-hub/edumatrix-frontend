@@ -29,195 +29,12 @@ import {
 
 interface HomepageProps {
   onEnterDashboard: () => void;
+  onLogin: () => void;
+  onSignup: () => void;
 }
 
-/* ─── AUTH MODAL ─── */
-const AuthModal: React.FC<{
-  mode: 'login' | 'register';
-  onClose: () => void;
-  onSwitch: () => void;
-  onSuccess: () => void;
-}> = ({ mode, onClose, onSwitch, onSuccess }) => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    institution: '',
-    password: '',
-    role: 'owner'
-  });
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
-      {/* Frosted backdrop */}
-      <div className="absolute inset-0 bg-stone-950/30 backdrop-blur-md" />
-
-      <div
-        className="relative w-full max-w-md bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden border border-stone-200/60"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Decorative top accent */}
-        <div className="h-1.5 bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400" />
-
-        <div className="p-8 sm:p-10">
-          {/* Logo */}
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-amber-500/20">
-              E
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-stone-900 tracking-tight">
-                {mode === 'login' ? 'Welcome back' : 'Create your account'}
-              </h2>
-              <p className="text-sm text-stone-500">
-                {mode === 'login' ? 'Sign in to your EduMatrix workspace' : 'Start your 14-day free trial'}
-              </p>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            {mode === 'register' && (
-              <>
-                <div className="relative">
-                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
-                  <input
-                    type="text"
-                    placeholder="Full name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full pl-11 pr-4 py-3.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 transition-all"
-                  />
-                </div>
-
-                <div className="relative">
-                  <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
-                  <input
-                    type="tel"
-                    placeholder="Phone number (+91)"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full pl-11 pr-4 py-3.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 transition-all"
-                  />
-                </div>
-
-                <div className="relative">
-                  <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
-                  <input
-                    type="text"
-                    placeholder="Institution name"
-                    value={formData.institution}
-                    onChange={(e) => setFormData({ ...formData, institution: e.target.value })}
-                    className="w-full pl-11 pr-4 py-3.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 transition-all"
-                  />
-                </div>
-              </>
-            )}
-
-            <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
-              <input
-                type="email"
-                placeholder="Email address"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full pl-11 pr-4 py-3.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 transition-all"
-              />
-            </div>
-
-            <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Password"
-                value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className="w-full pl-11 pr-12 py-3.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 transition-all"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
-              >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
-
-            {mode === 'login' && (
-              <div className="flex items-center justify-between text-sm">
-                <label className="flex items-center gap-2 text-stone-600 cursor-pointer select-none">
-                  <input type="checkbox" className="rounded border-stone-300 text-amber-500 focus:ring-amber-400" />
-                  <span>Remember me</span>
-                </label>
-                <button className="text-amber-600 hover:text-amber-700 font-medium">
-                  Forgot password?
-                </button>
-              </div>
-            )}
-
-            {mode === 'register' && (
-              <select
-                value={formData.role}
-                onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                className="w-full px-4 py-3.5 bg-stone-50 border border-stone-200 rounded-xl text-sm text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400 appearance-none cursor-pointer"
-              >
-                <option value="owner">I'm a School Owner / Director</option>
-                <option value="teacher">I'm a Teacher / Faculty</option>
-                <option value="parent">I'm a Parent / Guardian</option>
-              </select>
-            )}
-
-            <button
-              onClick={onSuccess}
-              className="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-semibold rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all shadow-lg shadow-amber-500/25 active:scale-[0.98] text-sm"
-            >
-              {mode === 'login' ? 'Sign in to EduMatrix' : 'Create free account'}
-            </button>
-
-            {mode === 'register' && (
-              <p className="text-[11px] text-stone-400 text-center leading-relaxed">
-                By creating an account, you agree to our Terms of Service and Privacy Policy.
-                No credit card required for 14-day trial.
-              </p>
-            )}
-          </div>
-
-          {/* Separator */}
-          <div className="flex items-center gap-3 my-6">
-            <div className="flex-1 h-px bg-stone-200" />
-            <span className="text-xs text-stone-400">or continue with</span>
-            <div className="flex-1 h-px bg-stone-200" />
-          </div>
-
-          {/* Social Login */}
-          <div className="grid grid-cols-2 gap-3">
-            <button className="flex items-center justify-center gap-2 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors">
-              <svg className="w-4 h-4" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
-              Google
-            </button>
-            <button className="flex items-center justify-center gap-2 py-3 bg-stone-50 border border-stone-200 rounded-xl text-sm font-medium text-stone-700 hover:bg-stone-100 transition-colors">
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-              Apple ID
-            </button>
-          </div>
-
-          {/* Switch Mode */}
-          <p className="text-center text-sm text-stone-500 mt-6">
-            {mode === 'login' ? "Don't have an account?" : 'Already have an account?'}{' '}
-            <button onClick={onSwitch} className="text-amber-600 hover:text-amber-700 font-semibold">
-              {mode === 'login' ? 'Sign up free' : 'Sign in'}
-            </button>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-
 /* ─── MAIN HOMEPAGE ─── */
-export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard }) => {
-  const [authMode, setAuthMode] = useState<'login' | 'register' | null>(null);
+export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard, onLogin, onSignup }) => {
 
   const features = [
     {
@@ -295,13 +112,13 @@ export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard }) => {
           {/* Auth Buttons */}
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setAuthMode('login')}
+              onClick={onLogin}
               className="px-4 py-2 text-sm font-semibold text-stone-700 hover:text-stone-900 transition-colors"
             >
               Log in
             </button>
             <button
-              onClick={() => setAuthMode('register')}
+              onClick={onSignup}
               className="px-5 py-2.5 text-sm font-semibold text-white bg-stone-900 rounded-xl hover:bg-stone-800 transition-all shadow-lg shadow-stone-900/10 active:scale-[0.97]"
             >
               Start free trial
@@ -343,7 +160,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard }) => {
               {/* CTA Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
-                  onClick={() => setAuthMode('register')}
+                  onClick={onSignup}
                   className="group px-7 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all shadow-xl shadow-amber-500/25 active:scale-[0.97] flex items-center gap-2"
                 >
                   Start free for 14 days
@@ -623,7 +440,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard }) => {
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" /> UPI fee collection</li>
               </ul>
               <button
-                onClick={() => setAuthMode('register')}
+                onClick={onSignup}
                 className="w-full py-3 text-sm font-semibold text-stone-700 bg-white border border-stone-200 rounded-xl hover:bg-stone-50 transition-all"
               >
                 Start free trial
@@ -650,7 +467,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard }) => {
                 <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" /> Parent & student portals</li>
               </ul>
               <button
-                onClick={() => setAuthMode('register')}
+                onClick={onSignup}
                 className="w-full py-3 text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-500 rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all shadow-lg shadow-amber-500/20"
               >
                 Start free trial
@@ -695,7 +512,7 @@ export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard }) => {
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <button
-                onClick={() => setAuthMode('register')}
+                onClick={onSignup}
                 className="group px-8 py-4 text-sm font-semibold text-stone-900 bg-white rounded-xl hover:bg-stone-100 transition-all shadow-xl flex items-center gap-2"
               >
                 Start your free trial
@@ -769,18 +586,6 @@ export const Homepage: React.FC<HomepageProps> = ({ onEnterDashboard }) => {
       </footer>
 
 
-      {/* ━━━━━━━━ AUTH MODAL ━━━━━━━━ */}
-      {authMode && (
-        <AuthModal
-          mode={authMode}
-          onClose={() => setAuthMode(null)}
-          onSwitch={() => setAuthMode(authMode === 'login' ? 'register' : 'login')}
-          onSuccess={() => {
-            setAuthMode(null);
-            onEnterDashboard();
-          }}
-        />
-      )}
     </div>
   );
 };
